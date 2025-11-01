@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cat Cylinder Slider</title>
+  <link href="style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-title">Cat Carousel</div>
+  </header>
+
+  <main class="wrap">
+    <button class="paw-btn left" id="btnPrev">🐾</button>
+    <div class="stage" id="stage">
+      <div class="carousel" id="carousel">
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/3e341b8d29c08af48c6ffd002a3cde7a.jpg" alt="#1">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#1</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/43836575a97c8fc53f8799024049cf60.jpg" alt="#2">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#2</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/69795d4cab5c697283845a7d277175b6.jpg" alt="#3">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#3</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/811f0f93cda53f1efeb79f7292d9bb0a.jpg" alt="#4">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#4</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/8e0d17d023462d82045e94a61226da07.jpg" alt="#5">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#5</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/8f087236a329b35352e7f9e34175e130.jpg" alt="#6">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#6</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/a0d8a2498dde6906f21ced3e7f08334e.jpg" alt="#7">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#7</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/bf2aca54a3e75e5d516b36dc8ffaa55e.jpg" alt="#8">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#8</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell">
+          <div class="card">
+            <div class="card-left">
+                <img src="./asset/f7c29f9c24a71978a3faebe1d02fe62b.jpg" alt="#9">
+            </div>
+            <div class="card-right">
+                <h2 class="name">#9</h2>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <button class="paw-btn right" id="btnNext">🐾</button>
+  </main>
+
+  <script>
+    const CELL_COUNT = 9;
+    const ANGLE = 360 / CELL_COUNT;
+    const RADIUS = 360;
+    const carousel = document.getElementById('carousel');
+    const cells = Array.from(carousel.querySelectorAll('.cell'));
+    const cards = cells.map(c => c.querySelector('.card'));
+
+    cells.forEach((cell, i) => {
+      const a = i * ANGLE;
+      cell.style.transform = `rotateY(${a}deg) translateZ(${RADIUS}px)`;
+    });
+
+    let rotation = 0;
+    function render(animate = false) {
+      carousel.style.transition = animate ? 'transform 600ms cubic-bezier(.2,.8,.2,1)' : 'none';
+      carousel.style.transform = `translateZ(-${RADIUS}px) rotateY(${rotation}deg)`;
+      cells.forEach((cell, i) => {
+        const slideAngle = i * ANGLE;
+        const total = rotation + slideAngle;
+        const card = cards[i];
+        card.style.transform = `rotateY(${-total}deg) translateZ(50px)`;
+        card.style.transition = animate ? 'transform 600ms cubic-bezier(.2,.8,.2,1)' : 'none';
+      });
+    }
+
+    render(false);
+
+    function snapToNext() {
+      rotation -= ANGLE;
+      render(true);
+    }
+
+    function snapToPrev() {
+      rotation += ANGLE;
+      render(true);
+    }
+
+    document.getElementById('btnNext').addEventListener('click', snapToNext);
+    document.getElementById('btnPrev').addEventListener('click', snapToPrev);
+  </script>
+</body>
+</html>
